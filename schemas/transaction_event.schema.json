@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TransactionCreatedEvent",
+  "description": "Normalized PaySim transaction event schema (excludes isFraud label).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "event_time",
+    "producer_time",
+    "schema_version",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deterministic hash generated from (row_index, step, type, nameOrig, amount)."
+    },
+    "event_type": {
+      "type": "string",
+      "const": "transaction.created"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Logical event timestamp derived from base UTC epoch + step hours."
+    },
+    "producer_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Wall-clock UTC timestamp when the simulator emitted the event."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "type",
+        "amount",
+        "nameOrig",
+        "oldbalanceOrg",
+        "newbalanceOrig",
+        "nameDest",
+        "oldbalanceDest",
+        "newbalanceDest"
+      ],
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": ["CASH_IN", "CASH_OUT", "DEBIT", "PAYMENT", "TRANSFER"]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "nameOrig": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oldbalanceOrg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "newbalanceOrig": {
+          "type": "number",
+          "minimum": 0
+        },
+        "nameDest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oldbalanceDest": {
+          "type": "number",
+          "minimum": 0
+        },
+        "newbalanceDest": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
